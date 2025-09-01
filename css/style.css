@@ -1,0 +1,554 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    /* border: 1px solid red; */
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: #f6f6f6;
+    overflow: hidden;
+}
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 1rem;
+}
+
+/* -------------- header -------------- */
+
+    header {
+        display: flex;
+        flex-flow: column;
+        /* justify-content: space-between; */
+        /* align-items: left; */
+
+        background-color: #f6f6f6;
+        min-width: 35%;   
+        margin-top: 1rem;
+        /* width: 100%; */
+    }
+
+    h1 {
+        grid-area: h1;
+        font-size: 3rem;
+
+        z-index: 3;
+        /* margin-bottom: 1rem; */
+    }
+
+    .summary{
+        grid-area: summary;
+
+        /* margin-top: 1rem; */
+    }
+
+    .summary h2, .summary p {
+        margin: 0 .25rem;
+        margin-bottom: .25rem;
+        max-width: 20rem;
+    }
+
+   
+
+/* socials & more */
+
+    .links{
+        grid-area: link;
+        flex-grow: 1;
+    }
+
+    .links {
+    display: flex;
+    align-items: flex-end;
+    gap: 3rem;
+    }
+
+    @media only screen and (max-width:725px) {
+    .links{
+        display: none
+    }
+    }
+
+    .links ul, .menu ul {
+    width: 5rem;
+    padding: 0;
+    margin: 2rem 1.25rem;
+
+    list-style: none;
+    font-weight: bold;
+    }
+
+    .numbering {
+    padding-right: 1rem;
+    font-size: .5rem;
+    }
+
+    .socials a, .more-of-me a {
+    text-decoration: none;
+    color: #121212;
+    font-size: .75rem;
+    font-style: normal;
+    }
+
+    /* hover animation */
+        .hover {
+            cursor: default;
+            /* transition: .4s cubic-bezier(0.8, 0.15, 0.12, 0.99); */
+            transition: .4s cubic-bezier(.75, 2, 0.5, .5);
+        }
+
+
+        .hover:hover {
+            font-size: 110%;
+        }
+    /* end of hover */
+
+/* hamburger menu */
+
+    .ham-menu {
+        grid-area: hamburger;
+
+        min-width: 1.5rem;
+        min-height: 2rem;
+        max-width: 1.5rem;
+        max-height: 2rem;       
+
+        position: relative;
+        margin: 1rem 1rem 0 auto;
+        z-index: 3;
+
+        display: none;
+    }
+
+    .ham-menu span {
+        display: block;
+        position: absolute;
+        height: 2px;
+        width: 100%;
+        background-color: #121212;
+        border-radius: 1rem;
+        top: 50%;
+        
+        transition: .4s cubic-bezier(.75, 2, 0.5, .5);
+    
+       
+    }
+
+    .ham-menu span:first-child{
+        top: 25%;
+    }
+        
+    .ham-menu span:last-child{
+    top: 75%;
+    }
+
+    .ham-menu.active span:first-child{
+        transform: rotate(-45deg) scalex(57.5%) translate(-1rem, -.25rem);
+    }
+
+    .ham-menu.active span:last-child{
+        transform: rotate(45deg) scalex(57.5%) translate(-1rem, .25rem);
+    }
+    
+    .menu {
+        display: none;
+        position: fixed;
+        height: 100dvh;
+        width: 100%;
+        left: 0;
+
+        bottom: -100dvh;
+        z-index: 2;
+
+        background-color: #f6f6f6;
+        opacity: .8;
+           
+        transition: .5s ease;
+
+        flex-flow: column;
+        padding-top: 17.5dvh;
+        justify-content: space-around;
+        align-items: start;
+     }
+
+    .menu p {
+        display: none;
+
+        max-width: 15rem;
+        margin: 1rem;
+    }
+
+    .menu ul, .menu li {
+      margin: 1.25rem;
+    }
+
+    .menu.active {
+        bottom: 0;
+     }
+
+/* project-section */
+
+    .scroll-container {
+        height: 100vh;
+        height: 100dvh;
+
+        min-width: 63%;
+
+        flex-grow: 1;
+        
+        overflow: scroll;
+        scroll-snap-type: y mandatory;
+        scroll-margin: 1rem;
+        scroll-behavior: smooth;
+
+        position: relative;
+    }
+
+    .project {
+        height: 99%;
+
+        margin-top: 1rem;
+        scroll-margin-top: 1rem;
+        scroll-snap-align: center;
+        padding: 1rem;
+
+        /* transform: scale(85%); */
+        /* transform: scale(.9, .75); */
+        transform: scale(.9, 1);
+        opacity: .4;
+        transition: .4s cubic-bezier(0.58, 0.27, 0.45, 0.86);
+        }
+
+    .show {
+        transform: scale(100%);
+        opacity: 100%;
+    }
+
+    .project h2 {
+        color: #f6f6f6;
+    }
+
+    .background-green {
+    background-color: #73d48d;
+    }
+
+    .background-blue {
+    background-color: #766ee9;
+    }
+
+    .background-yellow {
+    background-color: #65c8e4;
+    }
+
+    .background-red {
+        background-color: #e46c6c;
+    }
+
+    .background-purple {
+        background-color: #b26de8;
+    }
+
+/* scroll page */
+    .scroll-page {
+        position: fixed;
+        bottom: 0;
+        left: 66.5%;
+    }
+
+    .scroll-page ul, .scroll-page>li {
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+        bottom: .5rem;
+        left: -.25rem;
+
+        
+
+        height: 1.5rem;
+        line-height: 1.5;
+
+        overflow-y: hidden;
+        
+    }
+    .scroll-page>span {
+        position: relative;
+
+        font-size: .75rem;
+        left: 1.25rem;
+        bottom: 1rem;
+    }
+    
+    .scroll-page::before {
+        content: "";
+        position: absolute;
+        
+        width: 1.5rem;
+        border: 1px solid #f6f6f6;
+        opacity: .6;
+        left: .25rem ;
+        bottom: 2.25rem;
+
+        rotate: -65deg;
+        
+    }
+
+    .scroll-page li, .scroll-page span {
+        transition: .6s cubic-bezier(.75, 2, 0.5, .5);
+        color: #f6f6f6;
+        opacity: .6;
+    }
+
+    .page-1{
+       transform: translateY(0%);
+
+    }
+    .page-2{
+        transform: translateY(-100%);
+    }
+    .page-3{
+        transform: translateY(-200%);
+    }
+    .page-4{
+        transform: translateY(-300%);
+    }
+    .page-5{
+        transform: translateY(-400%);
+    }
+/* scroll-bar */
+/* 
+    .scroll-bar {
+        position: absolute;
+        top: 50%;
+
+        display: flex;
+        align-items: center;
+
+        z-index: 1;
+    }
+
+    .scroll-bar-position {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+
+        list-style: none;
+        padding: 0;
+        position: fixed;
+        right: 2rem;
+    }
+
+    .dots {
+        display: flex;
+        width: .5rem;
+        height: .5rem;
+        border: 5px solid #f6f6f6;
+        opacity: .75;
+        border-radius: 10rem;
+        margin: auto;
+        transition: 1s;
+
+        cursor: default;
+    }
+
+    .dots:hover {
+        transform: scale(1.25);
+
+        transition: .4s cubic-bezier(.75, 2, 0.5, .5);
+    }
+
+    a.active{
+        transform: scale(1.5, 1.5);
+        border: 1px solid #f6f6f6;
+        opacity: 1;
+
+        transition: 1s cubic-bezier(.75, 2, 0.5, .5);
+    }
+    
+    a.active:hover {
+        transform: scale(1.75);
+
+        transition: .4s cubic-bezier(.75, 2, 0.5, .5);
+    } */
+
+   
+/* hide scroll-bar */
+
+    .scrollbar::-webkit-scrollbar {
+    display: none;
+    }
+
+    .scrollbar{
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+/* about me */
+    section.about {
+        position: fixed;
+        height: 100dvh;
+        width: 100%;
+        bottom: -100dvh;
+        
+        left: 0;
+
+        background-color: #f6f6f6;
+        opacity: 0;
+        
+        transition: 0.4s cubic-bezier(.67,.14,.45,.78);
+    }
+
+    section.about.active {
+        bottom: 0;
+        opacity: .9;
+
+        z-index: 3;
+     }
+
+    .about-back {
+         min-width: 1.5rem;
+         min-height: 2rem;
+         max-width: 1.5rem;
+         max-height: 2rem;       
+         
+         position: relative;
+         margin: 2rem 2rem 0 auto;
+
+         
+         
+    }
+
+    .about-back.clicked {
+        transform: translateX(-100rem);
+
+        transition: .5s cubic-bezier(0.43, 0.01, 0.21, 1.28);
+      
+    }
+
+    .about-back::after, .ham-menu::after{
+        content: "";
+
+        position: absolute;
+        top: -13%;
+        left: -42.5%;
+
+        padding: 1.25rem;
+        border: 2px solid transparent;
+        border-radius: 3rem;
+    
+        transition: .3s linear;
+        
+    }
+    .about-back:hover::after, .ham-menu:hover::after {
+        content: "";
+
+        
+        border: 2px solid #121212;
+     
+        
+    }
+
+    .about-back span {
+        display: block;
+        position: absolute;
+        height: 2px;
+        width: 100%;
+        background-color: #121212;
+        border-radius: 1rem;
+        top: 50%;
+    }
+        
+    .about-back span:first-child{
+        top: 25%;
+        transform: rotate(-45deg) scalex(57.5%) translate(-1rem, -.25rem);
+    }
+        
+    .about-back span:last-child{
+        top: 75%;
+        transform: rotate(45deg) scalex(57.5%) translate(-1rem, .25rem);
+    }
+
+
+/* header sizing and layout */
+
+    @media only screen and (max-width:1280px) {
+        header{
+            /* flex-flow: row;
+            justify-content: space-between; */
+            width: 100%;
+
+            display: grid;
+            grid-template: 1fr 2fr / 7fr 1fr;
+            grid-template-areas:
+            "h1 hamburger"
+            "summary link";
+        } 
+
+        .scroll-page {
+            position: fixed;
+            bottom: 0;
+            left: 48%;
+        }
+    }
+    @media only screen and (max-width:500px) {
+        header{
+            grid-template: 5fr 4fr / 7fr 1fr;
+            grid-template-areas:
+            "h1 hamburger"
+            "summary link";
+        } 
+    }
+
+    @media only screen and (max-width:475px) {
+        .summary p{
+            display: none;
+        }
+
+        .menu p{
+            display: inline;
+        }
+
+        header{
+            grid-template: 2fr 1fr / 7fr 1fr;
+            grid-template-areas:
+                "h1 hamburger"
+                "summary link";
+            } 
+        .scroll-page {
+            position: fixed;
+            bottom: 0;
+            left: 2.25rem;
+        }
+    }
+/* enable and disable hamburger menu */
+
+    @media only screen and (max-width:725px) {
+        .ham-menu, .menu{
+            display: flex;
+        }
+    }
+
+/* sizing and layout of project list */
+
+    @media only screen and (max-width: 1270px) {
+        .scroll-container{
+            height: 85vh;
+            height: 85dvh;
+        }
+        
+    }
+
+    /* @media only screen and (max-width:725px) {
+        .scroll-bar{
+            display: none
+        } 
+        .scroll-page {
+            display: flex;
+            flex-direction: column;
+        }
+    } */
